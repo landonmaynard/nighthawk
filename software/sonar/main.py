@@ -1,27 +1,22 @@
 from lib.link import Link
-from lib.packet import Packet, HeartbeatSample, GyroSample
-import time
+from lib import packet as pkt
 link = Link()
-packet = Packet()
+packet = pkt.Packet()
+heartbeatPacket = pkt.HeartbeatPacket()
+gyroPacket = pkt.GyroPacket()
 
-
-port = "/dev/ttyUSB0"
-baudrate = 14400
-
-link.initialize(port, baudrate)
+link.initialize("/dev/ttyUSB0", 14400)
 
 while True:
     recieved = link.read()
     newSample = packet.parse(recieved)
-    if newSample is not None:
-        print("New Sample")
-        print(newSample)
-        print(time.monotonic())
     match newSample:
         case None:
             pass
-        case HeartbeatSample():
-            heartbeatSample = HeartbeatSample(timestamp=newSample.timestamp)
-        case GyroSample():
-            gyroSample = GyroSample(timestamp = newSample.timestamp, x = newSample.x, y = newSample.y, z=newSample.z)
-    
+        case pkt.HeartbeatSample():
+            heartbeatSample = pkt.HeartbeatSample(timestamp=newSample.timestamp)
+        case pkt.GyroSample():
+            gyroSample = pkt.GyroSample(timestamp = newSample.timestamp, x = newSample.x, y = newSample.y, z=newSample.z)
+
+    if heartbeatPacket.isDue():
+        link.send(heartbeatPacket.getData())

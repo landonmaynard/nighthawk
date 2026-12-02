@@ -1,32 +1,62 @@
 #include "packet.h"
+#include <globals.h>
+#include <link.h>
 #include <CRC.h>
+
+uint8_t Packet::parse(Link& link){
+    if(link.getBufferSize() >= 3){
+        if(link.getByte(0) == 0xAA && link.getByte(1) == 0x55){
+            switch (link.getByte(2))
+            {
+            case heartbeatType:
+                if(link.getBufferSize() >= heartbeatLength){
+                    return heartbeatType;
+                }else{
+                    return noPacket;
+                }
+            
+            default:
+                link.pop();
+
+            }
+        }else{
+            link.pop();
+        }
+    }else{
+        return noPacket;
+    }
+    return noPacket;
+}
 
 void HeartbeatPacket::update(){
     data[0] = startByte1;
     data[1] = startByte2;
-    data[2] = id;
+    data[2] = heartbeatType;
 }
 
 const uint8_t* HeartbeatPacket::getData() const {
     return data;
 }
 
-uint8_t HeartbeatPacket::getLength(){
-    return packetLength;
-}
-
-bool HeartbeatPacket::isDue(uint32_t timestamp){
-    if(timestamp - lastTransmission >= (1000000UL/packetHZ)){
-        lastTransmission = timestamp;
+bool HeartbeatPacket::isDue(){
+    if(micros() - lastTransmission >= (1000000UL/packetHZ)){
+        lastTransmission = micros();
         return true;
     }
     return false;
 }
 
+void HeartbeatPacket::decode(Link& link){
+    lastTimeReceived = millis();
+    for(uint8_t i = 1; i <= heartbeatLength; i++){
+        link.pop();
+    }
+}
+
 void GyroPacket::update(uint32_t timestamp, int16_t xData, int16_t yData, int16_t zData){
     data[0] = startByte1;
     data[1] = startByte2;
-    data[2] = id;
+    data[2] = gyroType;
     TimestampBytes timestampBytes = convertTimestamp(timestamp);
     data[3] = timestampBytes.byte1;
     data[4] = timestampBytes.byte2;
@@ -65,8 +95,8 @@ GyroPacket::GyroBytes GyroPacket::convertGyro(int16_t xData, int16_t yData, int1
 
 uint8_t GyroPacket::calculateCRC(uint8_t data[]){
     uint8_t checksum = CRC::Calculate(
-        &data[2],
-        usefulPacketLength,
+        &data[3],
+        gyroUsefulLength,
         CRC::CRC_8()
     );
     return checksum;
@@ -76,13 +106,9 @@ const uint8_t* GyroPacket::getData() const {
     return data;
 }
 
-uint8_t GyroPacket::getLength(){
-    return packetLength;
-}
-
-bool GyroPacket::isDue(uint32_t timestamp){
-    if(timestamp - lastTransmission >= (1000000UL/packetHZ)){
-        lastTransmission = timestamp;
+bool GyroPacket::isDue(){
+    if(micros() - lastTransmission >= (1000000UL/packetHZ)){
+        lastTransmission = micros();
         return true;
     }
     return false;

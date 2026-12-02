@@ -23,15 +23,15 @@ class Packet:
             if buffer[0] == globals.startByte1 and buffer[1] == globals.startByte2:
                 packetType = buffer[2]
                 match packetType:
-                    case globals.gyroPacketType: #gyro packet
-                        if len(buffer) >= globals.gyroPacketLength:
-                            candidate = self.decodeGyro(buffer[:globals.gyroPacketLength])
-                            del buffer[:globals.gyroPacketLength]
+                    case globals.gyroType: #gyro packet
+                        if len(buffer) >= globals.gyroLength:
+                            candidate = GyroPacket.decode(buffer[:globals.gyroLength])
+                            del buffer[:globals.gyroLength]
                             return candidate
-                    case globals.heartbeatPacketType:
-                        if len(buffer) >= globals.heartbeatPacketLength:
-                            candidate = self.decodeHeartbeat()
-                            del buffer[:globals.heartbeatPacketLength]
+                    case globals.heartbeatType:
+                        if len(buffer) >= globals.heartbeatLength:
+                            candidate = HeartbeatPacket.decode()
+                            del buffer[:globals.heartbeatLength]
                             return candidate
                     case _: #default
                         buffer.pop(0)
@@ -41,12 +41,34 @@ class Packet:
         else:
             return None
 
-    def decodeHeartbeat(self):
+class HeartbeatPacket:
+    def __init__(self):
+        self.data = bytes((globals.startByte1, globals.startByte2, globals.heartbeatType))
+        self.hz = 1
+        self.lastTransmission = time.monotonic()
+
+    @staticmethod
+    def decode():
         sample = HeartbeatSample(timestamp=time.monotonic())
         return sample
 
-    def decodeGyro(self, packetCandidate):
-        calculatedCRC = Crc8Smbus.calc(packetCandidate[2:14])
+    def getData(self):
+        return self.data
+
+    def isDue(self):
+        if time.monotonic() - self.lastTransmission >= 1/self.hz:
+            self.lastTransmission = time.monotonic()
+            return True
+        else:
+            return False
+
+class GyroPacket:
+    def __init__(self):
+        pass
+
+    @staticmethod
+    def decode(packetCandidate):
+        calculatedCRC = Crc8Smbus.calc(packetCandidate[3:14])
         if calculatedCRC == packetCandidate[14]:
             timestamp = int.from_bytes(packetCandidate[3:7], 'big', signed=False)
             x = int.from_bytes(packetCandidate[7:9], 'big', signed=True)
@@ -56,4 +78,3 @@ class Packet:
             return sample
         else:
             return None
-    

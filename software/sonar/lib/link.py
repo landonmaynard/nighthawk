@@ -10,3 +10,6 @@ class Link:
     def read(self):
         self.buffer.extend(self.ser.read(1))
         return self.buffer
+
+    def send(self, data):
+        self.ser.write(bytes(data))

@@ -3,9 +3,11 @@
 #include <sense.h>
 
 Link link;
+Packet packet;
 HeartbeatPacket heartbeatPacket;
 GyroPacket gyroPacket;
 IMU imu;
+
 
 void setup(){
     link.initialize(14400);
@@ -16,13 +18,28 @@ void setup(){
 
 void loop(){
     imu.read();
-    if(heartbeatPacket.isDue(micros())){
+    link.read();
+    packet.newType = packet.parse(link);
+    switch (packet.newType){
+        case heartbeatType:
+            heartbeatPacket.decode(link);
+            break;
+
+        case noPacket:
+            break;
+
+        default:
+            //not sure this can happen at all but add some debugging
+            break;
+        }
+
+    if(heartbeatPacket.isDue()){
         heartbeatPacket.update();
-        link.send(heartbeatPacket.getData(), heartbeatPacket.getLength());
+        link.send(heartbeatPacket.getData(), heartbeatLength);
     }
-    if(gyroPacket.isDue(imu.imuData.timestamp)){
+    if(gyroPacket.isDue()){
         imu.convert();
         gyroPacket.update(imu.imuData.timestamp, imu.imuData.gx, imu.imuData.gy, imu.imuData.gz);
-        link.send(gyroPacket.getData(), gyroPacket.getLength()); 
+        link.send(gyroPacket.getData(), gyroLength); 
     }
 }
