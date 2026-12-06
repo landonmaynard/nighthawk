@@ -40,6 +40,7 @@ void loop(){
     if(gyroPacket.isDue()){
         imu.convert();
         gyroPacket.update(imu.imuData.timestamp, imu.imuData.gx, imu.imuData.gy, imu.imuData.gz);
-        link.send(gyroPacket.getData(), gyroLength); 
+        link.send(gyroPacket.getData(), gyroLength);
+        //git testing 
     }
 }
