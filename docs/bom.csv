@@ -1,0 +1,24 @@
+Component,Part Name,Category,Unit Price $,Quantity,Total $,Project $,Supplier,Info,Status,Link
+Body Frame,Blue Tube 2.0,Structure,36.96,1,36.96,,ARR,"3"" x 48""",Planned,https://alwaysreadyrocketry.com/product/1-15-29mm-x-062-wall-x-48-airframe-mmt/
+Upper Body Frame,Blue Tube 2.0,Structure,9.00,1,9.00,,ARR,"3"" x 48""",Planned,https://alwaysreadyrocketry.com/product/1-15-29mm-x-062-wall-x-8-coupler/
+Motor,TBD off sims,Propulsion,,,,,,"TBD",,TBD
+Fin Stock,"TBD, fiberglass",Structure,,,,,,"TBD",,TBD
+Nose Cone,"PNC 3.00",Structure,27.43,1,27.43,,Apogee,"3""",Out of Stock,https://www.apogeerockets.com/Building_Supplies/Nose_Cones/High_Power_Nose_Cones/PNC-3-00_75mm_Thick_Wall_Tubes
+Rings and Bulkhead,ProWood Birch,Structure,5.98,1,5.98,,Home Depot,"1/4""",Planned,https://www.homedepot.com/p/ProWood-1-4-in-x-12-in-x-12-in-Birch-Plywood-Project-Panel-420506/313763546#overlay
+Rail Buttons Set,1010 Delrin,Hardware,5.58,1,5.58,,Apogee,"1010",Planned,https://www.apogeerockets.com/Building_Supplies/Rail_Buttons/1in_1010_Rail_Button_Standard
+Motor Mount Tube,TBD off motor,Propulsion,,,,,,"TBD",,TBD
+Motor Retainer,TBD off motor,Propulsion,,,,,,"TBD",,TBD
+Delay Drill Tool,TBD if needed,Propulsion,,,,,,"TBD",,TBD
+Parachute,TBD off sims,Recovery,,,,,b2 Rocketry,"TBD",,TBD
+Shock Cord,TBD off sims,Recovery,,,,,,"TBD",,TBD
+Fire Blanket,Nomex Blanket,Recovery,9.66,1,9.66,,Apogee,"12""",Planned,https://www.apogeerockets.com/Building-Supplies/Parachute-Protection/Cloth/Apogee-12in-Parachute-Protector
+PETG Filament,Orange? PETG,Hardware,15.99,1,15.99,,SUNLU,"1 kg",Planned,https://a.co/d/0ieHJ3Dn
+Microcontroller,Teensy 4.1,Electronics,31.50,1,0.00,,SparkFun,"N/A",OWNED,https://www.sparkfun.com/teensy-4-1.html
+6-DOF IMU,DETERMINE NEW,Electronics,,,,,,"Breakout",Maybe Damaged,
+Therm/Barometer,BMP388,Electronics,9.95,1,0.00,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/3966
+Voltage/Current Monitor,INA219,Electronics,9.95,1,0.00,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/904
+Magnetometer,LIS2MDL,Electronics,7.95,1,0.00,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/4488
+GPS Module,NEO-6M,Electronics,22.50,1,0.00,,RobotShop,"Breakout",Picked up,https://www.robotshop.com/products/u-blox-neo-6m-gps-receiver-module
+ELRS Reciever,RP4TD,Electronics,24.99,1,24.99,,RadioMaster,"N/A",Planned,https://radiomasterrc.com/products/rp4td-expresslrs-2-4ghz-diversity-receiver
+Battery,1500mAh 2s 45C,Electronics,13.99,1,13.99,,Innov8tive,"XT60",Planned,https://innov8tivedesigns.com/badass-45c-1500mah-2s-lipo-battery.html
+Voltage Regulator,7.4V to 5V,Electronics,15.00,1,0.00,,Polulu,"",Picked up,https://www.pololu.com/product/2831
