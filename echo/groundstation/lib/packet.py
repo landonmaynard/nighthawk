@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from crccheck.crc import Crc8Smbus
-from lib import globals
+from echo.groundstation.lib import protocol
 import time
 
 #data classes for each type of packet
@@ -20,18 +20,18 @@ class Packet:
         pass
     def parse(self, buffer):
         if len(buffer) >= 3:
-            if buffer[0] == globals.startByte1 and buffer[1] == globals.startByte2:
+            if buffer[0] == protocol.startByte1 and buffer[1] == protocol.startByte2:
                 packetType = buffer[2]
                 match packetType:
-                    case globals.gyroType: #gyro packet
-                        if len(buffer) >= globals.gyroLength:
-                            candidate = GyroPacket.decode(buffer[:globals.gyroLength])
-                            del buffer[:globals.gyroLength]
+                    case protocol.gyroType: #gyro packet
+                        if len(buffer) >= protocol.gyroLength:
+                            candidate = GyroPacket.decode(buffer[:protocol.gyroLength])
+                            del buffer[:protocol.gyroLength]
                             return candidate
-                    case globals.heartbeatType:
-                        if len(buffer) >= globals.heartbeatLength:
+                    case protocol.heartbeatType:
+                        if len(buffer) >= protocol.heartbeatLength:
                             candidate = HeartbeatPacket.decode()
-                            del buffer[:globals.heartbeatLength]
+                            del buffer[:protocol.heartbeatLength]
                             return candidate
                     case _: #default
                         buffer.pop(0)
@@ -43,7 +43,7 @@ class Packet:
 
 class HeartbeatPacket:
     def __init__(self):
-        self.data = bytes((globals.startByte1, globals.startByte2, globals.heartbeatType))
+        self.data = bytes((protocol.startByte1, protocol.startByte2, protocol.heartbeatType))
         self.hz = 1
         self.lastTransmission = time.monotonic()
 

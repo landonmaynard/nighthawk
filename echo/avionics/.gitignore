@@ -27,4 +27,4 @@ Thumbs.db
 *.swo
 
 # Misc
-echo.code-workspace
+avionics.code-workspace
