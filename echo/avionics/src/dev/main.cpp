@@ -1,46 +1,51 @@
 #include <packet.h>
 #include <link.h>
-#include <sense.h>
+#include <sensors.h>
 
 Link link;
+Sensors sensors;
+IMU imu;
 Packet packet;
 HeartbeatPacket heartbeatPacket;
 GyroPacket gyroPacket;
-IMU imu;
 
 
 void setup(){
     link.initialize(14400);
-    if(!imu.initialize(0x6a)){
-        delay(1); //add debugging
-    }
+    sensors.initialize();
+    imu.initialize(0x6a);
 }
 
 void loop(){
-    imu.read();
+    //RECIEVER//
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////
     link.read();
-    packet.newType = packet.parse(link);
-    switch (packet.newType){
+    packet.newType = packet.parse(link); //reads current buffer, if there is a valid packet, return only its type
+
+    switch (packet.newType){ //this does not check for CRC, implement CRC in the decode
         case heartbeatType:
+
             heartbeatPacket.decode(link);
             break;
 
         case noPacket:
             break;
 
-        default:
-            //not sure this can happen at all but add some debugging
-            break;
         }
+
+
+    //SENDER//
+    ////////////////////////////////////////////////////////////////////////////////////
+    imu.read();
 
     if(heartbeatPacket.isDue()){
         heartbeatPacket.update();
         link.send(heartbeatPacket.getData(), heartbeatLength);
     }
+    
     if(gyroPacket.isDue()){
         imu.convert();
         gyroPacket.update(imu.imuData.timestamp, imu.imuData.gx, imu.imuData.gy, imu.imuData.gz);
         link.send(gyroPacket.getData(), gyroLength);
-        //git testing 
     }
 }

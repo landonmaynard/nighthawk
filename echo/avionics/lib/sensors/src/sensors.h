@@ -2,7 +2,16 @@
 #include <stdint.h>
 #include <Arduino.h>
 #include <SparkFun_ISM330DHCX.h>
+#include <Adafruit_BMP3XX.h>
 #include <Wire.h>
+
+class Sensors
+{
+    private:
+
+    public:
+        void initialize();
+};
 
 class IMU
 {
@@ -33,4 +42,11 @@ public:
     bool initialize(uint8_t address);
     void read();
     void convert();
+};
+
+class Baro
+{
+    private:
+        Adafruit_BMP3XX bmp;
+    public:
 };

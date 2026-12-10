@@ -73,7 +73,7 @@ One of the biggest challenges was tracking down unexpected bytes corrupting the 
 |---|---|
 | Initial CAD assembly | Finalize engineering constraints |
 | Preliminary OpenRocket simulations | Finalize the BOM |
-| Initial bill of materials | Secure remaining funding and materials |
+| Initial bill of materials | COMPLETED |
 | Wireless IMU demo V2 | Develop onboard software |
 
 **Target:** Secure funding by the end of 2026, with project completion and a potential certification launch in March–April 2027, subject to development progress and launch readiness.

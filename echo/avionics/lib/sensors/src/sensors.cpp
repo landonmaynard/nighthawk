@@ -1,4 +1,9 @@
-#include "sense.h"
+#include "sensors.h"
+#include <Arduino.h>
+
+void Sensors::initialize(){
+    Wire.begin();
+}
 
 bool IMU::initialize(uint8_t address){
     if(!sensor.begin(Wire, address)){
