@@ -22,13 +22,12 @@ private:
     sfe_ism_data_t accelData;
     uint32_t accelRange = 8; //G's change with updates
     uint32_t gyroRange = 500; //d/s change with updates
-
     bool available();
     void config();
 
 public:
 
-    struct IMUData{
+    struct imuData{
         uint32_t timestamp;
         int16_t ax;
         int16_t ay;
@@ -38,15 +37,8 @@ public:
         int16_t gz;
     };
 
-    IMUData imuData;
+    imuData data;
     bool initialize(uint8_t address);
     void read();
     void convert();
-};
-
-class Baro
-{
-    private:
-        Adafruit_BMP3XX bmp;
-    public:
 };
