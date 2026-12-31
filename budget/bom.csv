@@ -1,24 +1,32 @@
 Component,Part Name,Category,Unit Price $,Quantity,Total $,Project $,Supplier,Info,Status,Link
-Body Frame,Blue Tube 2.0,Structure,36.96,1,36.96,,ARR,"3"" x 48"" (cut ~40""/8"" TBD)",Planned,https://alwaysreadyrocketry.com/product/1-15-29mm-x-062-wall-x-48-airframe-mmt/
-Coupler,Blue Tube 2.0,Structure,,1,,,ARR,"3"" x 8""",Planned,https://alwaysreadyrocketry.com/product/1-15-29mm-x-062-wall-x-8-coupler/
-Motor,AeroTech I280DM-14A / I500T-14A,Propulsion,,1,,,AeroTech,"38mm x 14.03"" DMS (sparky / non-sparky)",Planned,TBD
-Fin Stock,"TBD, fiberglass",Structure,,,,,,"TBD",,TBD
-Nose Cone,PNC 3.00,Structure,27.43,1,27.43,,Apogee,"3""",Out of Stock,https://www.apogeerockets.com/Building_Supplies/Nose_Cones/High_Power_Nose_Cones/PNC-3-00_75mm_Thick_Wall_Tubes
-Rings and Bulkhead,ProWood Birch,Structure,5.98,1,5.98,,Home Depot,"1/4""",Planned,https://www.homedepot.com/p/ProWood-1-4-in-x-12-in-x-12-in-Birch-Plywood-Project-Panel-420506/313763546#overlay
-Rail Buttons Set,1010 Delrin,Hardware,5.58,1,5.58,,Apogee,"1010",Planned,https://www.apogeerockets.com/Building_Supplies/Rail_Buttons/1in_1010_Rail_Button_Standard
-Motor Mount Tube,Blue Tube 2.0 MMT,Propulsion,,1,,,ARR,"38mm (1.525"" ID) x 16""",Planned,https://alwaysreadyrocketry.com/products/
-Motor Retainer,AeroPack RA38L,Propulsion,25.00,1,25.00,,AeroPack,"38mm (for Blue Tube)",Planned,https://aeropack.net/
-Delay Drill Tool,TBD if needed,Propulsion,,,,,,"TBD",,TBD
-Parachute,TBD off sims,Recovery,,,,,b2 Rocketry,"TBD",,TBD
-Shock Cord,TBD off sims,Recovery,,,,,,"TBD",,TBD
+Body Frame,Blue Tube 2.0,Structure,36.96,1,36.96,,ARR,"3"" (75mm) x .062 wall x 48"" Airframe (BT-7548; cut ~40""/8"" TBD; pick dropdown)",Planned,https://alwaysreadyrocketry.com/product/1-15-29mm-x-062-wall-x-48-airframe-mmt/
+Coupler,Blue Tube 2.0,Structure,9.00,1,9.00,,ARR,"3"" (75mm) x .062 wall x 8"" (BT-758C; pick dropdown)",Planned,https://alwaysreadyrocketry.com/product/1-15-29mm-x-062-wall-x-8-coupler/
+Motor,AeroTech I500T-14A,Propulsion,129.99,1,129.99,,AeroTech,"38mm x 14.03"" DMS (non-sparky)",Planned,https://wildmanrocketry.com/
+Fin Stock,G10 Fiberglass,Structure,29.99,1,29.99,,Rock West,"1/8"" x 12"" x 12"" (fits all 4 fins)",Planned,https://www.rockwestcomposites.com/
+Nose Cone,PNC 3.00,Structure,27.43,1,27.43,,Apogee,"3""",Planned,https://www.apogeerockets.com/Building_Supplies/Nose_Cones/High_Power_Nose_Cones/PNC-3-00_75mm_Thick_Wall_Tubes
+Rings and Bulkhead,Baltic Birch Plywood (5-ply),Structure,5.98,1,5.98,,Ocooch/Local,"1/4"" (6mm) B/BB 5-ply x 12"" x 12"" (+ 1.25"" fender washers)",Planned,https://ocoochhardwoods.com/
+Rail Buttons Set,1010 Delrin,Hardware,5.58,1,5.58,,Apogee,"1010 (+ #8-32/#10-24 T-nut & birch backing pad for aft button)",Planned,https://www.apogeerockets.com/Building_Supplies/Rail_Buttons/1in_1010_Rail_Button_Standard
+Shear Pins,Nylon #2-56 x 1/4",Hardware,3.50,1,3.50,,Apogee/Amazon,"Pack of 25+ (use 2x at Z=40"" separation joint; ground test)",Planned,https://www.apogeerockets.com/
+Nose Cone Screws,#6 x 3/8" SS Button-Head,Hardware,4.00,1,4.00,,Home Depot,"Use 4x at Z=46.5"" (removable AV access; brass/nut backing optional)",Planned,https://www.homedepot.com/
+Motor Mount Tube,Blue Tube 2.0 MMT,Propulsion,7.95,1,7.95,,ARR,"1.52"" (38mm) x .062 wall x 16"" MMT (BT-3816; pick dropdown)",Planned,https://alwaysreadyrocketry.com/product/1-15-29mm-x-062-wall-x-48-airframe-mmt/
+Motor Retainer,AeroPack RA38P,Propulsion,25.00,1,25.00,,AeroPack,"38mm (1.650"" bore for Blue Tube BT-3816)",Planned,https://aeropack.net/
+Delay Drill Tool,AeroTech Universal Delay Drill,Propulsion,27.00,0,0.00,,Wildman,"Borrow at launch (possibly buy); drill I500T to 12-13s if windy/heavy",Borrow/TBD,https://wildmanrocketry.com/
+Parachute,"SkyAngle Classic 44""",Recovery,60.00,1,Donated,,b2 Rocketry,"44"" (~15.5-17.5 ft/s @ 4-5 lb)",Planned,https://b2rocketry.com/
+Shock Cord,Onebadhawk 2-Loop Kevlar,Recovery,33.00,1,33.00,,Wildman,"3/8"" x 25 ft Tubular Kevlar (3600 lb; attaches via quick links)",Planned,https://wildmanrocketry.com/
+Y-Bridle,Tubular Kevlar (MMT Anchor),Recovery,6.00,1,6.00,,Wildman,"3/8"" x ~3 ft loop epoxied behind Fwd CR (+ Nomex sleeve)",Planned,https://wildmanrocketry.com/
 Fire Blanket,Nomex Blanket,Recovery,9.66,1,9.66,,Apogee,"12""",Planned,https://www.apogeerockets.com/Building-Supplies/Parachute-Protection/Cloth/Apogee-12in-Parachute-Protector
-PETG Filament,Orange? PETG,Hardware,15.99,1,15.99,,SUNLU,"1 kg",Planned,https://a.co/d/0ieHJ3Dn
-Microcontroller,Teensy 4.1,Electronics,31.50,1,0.00,,SparkFun,"N/A",Unreliable/Damaged,https://www.sparkfun.com/teensy-4-1.html
-6-DOF IMU,DETERMINE NEW,Electronics,,,,,,"Breakout",Unreliable/Damaged,
-Therm/Barometer,BMP388,Electronics,9.95,1,0.00,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/3966
-Voltage/Current Monitor,INA219,Electronics,9.95,1,0.00,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/904
-Magnetometer,LIS2MDL,Electronics,7.95,1,0.00,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/4488
-GPS Module,NEO-6M,Electronics,22.50,1,0.00,,RobotShop,"Breakout",Picked up,https://www.robotshop.com/products/u-blox-neo-6m-gps-receiver-module
+Eye Bolts,Forged Shouldered Steel,Recovery,3.00,1,3.00,,Home Depot,"1/4""-20 x 2"" (bulkhead only + 1.25"" fender washers & nylock nut)",Planned,https://www.homedepot.com/
+Quick Links,Zinc-Plated Steel,Recovery,2.50,2,5.00,,Home Depot,"3/16""",Planned,https://www.homedepot.com/
+ASA Filament,Orange ASA,Hardware,17.99,1,17.99,,SUNLU,"1 kg (upgraded from PETG for Utah sun/heat; sled retention TBD)",Planned,https://a.co/d/0ieHJ3Dn
+Structural Epoxy,BSI-206 30-Min Slow-Cure,Consumables,20.99,1,20.99,,Hobby/Online,"9 oz (rings & fillets)",Planned,TBD
+High-Temp Epoxy,J-B Weld Original,Consumables,6.98,1,6.98,,Home Depot,"2 oz twin pack (retainer)",Planned,https://www.homedepot.com/
+High-Temp Sealant,Red RTV Silicone,Consumables,5.98,1,5.98,,Home Depot,"Bulkhead perimeter & eyebolt BP gas seal",Planned,https://www.homedepot.com/
+Microcontroller,Teensy 4.1,Electronics,31.50,1,31.50,,SparkFun,"N/A",Planned,https://www.sparkfun.com/teensy-4-1.html
+6-DOF IMU,LSM6DSO32,Electronics,12.50,1,12.50,,Adafruit,"Breakout (±32g / ±2000dps)",Planned,https://www.adafruit.com/product/4692
+Therm/Barometer,BMP388,Electronics,9.95,1,Donated,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/3966
+Voltage/Current Monitor,INA219,Electronics,9.95,1,Donated,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/904
+Magnetometer,LIS2MDL,Electronics,7.95,1,Donated,,Adafruit,"Breakout",Picked up,https://www.adafruit.com/product/4488
+GPS Module,NEO-6M,Electronics,22.50,1,Donated,,RobotShop,"Breakout",Picked up,https://www.robotshop.com/products/u-blox-neo-6m-gps-receiver-module
 ELRS Receiver,RP4TD,Electronics,24.99,1,24.99,,RadioMaster,"N/A",Planned,https://radiomasterrc.com/products/rp4td-expresslrs-2-4ghz-diversity-receiver
 Battery,1500mAh 2S 45C,Electronics,13.99,1,13.99,,Innov8tive,"XT60",Planned,https://innov8tivedesigns.com/badass-45c-1500mah-2s-lipo-battery.html
-Voltage Regulator,7.4V to 5V,Electronics,15.00,1,0.00,,Pololu,"Breakout",Picked up,https://www.pololu.com/product/2831
+Voltage Regulator,7.4V to 5V,Electronics,15.00,1,Donated,,Pololu,"Breakout",Picked up,https://www.pololu.com/product/2831
