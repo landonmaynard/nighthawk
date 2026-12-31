@@ -1,5 +1,5 @@
 #include "packet.h"
-#include <globals.h>
+#include <protocol.h>
 #include <link.h>
 #include <CRC.h>
 

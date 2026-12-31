@@ -1,8 +1,6 @@
 #pragma once
 #include <stdint.h>
 #include <vector>
-#include <Arduino.h>
-#include <Wire.h>
 
 class Link
 {

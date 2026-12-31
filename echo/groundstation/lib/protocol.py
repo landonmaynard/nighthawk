@@ -11,3 +11,5 @@ heartbeatLength = 3
 #gyro
 gyroType = 0x01
 gyroLength = 15
+
+#baro

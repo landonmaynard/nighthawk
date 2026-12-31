@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from crccheck.crc import Crc8Smbus
-from echo.groundstation.lib import protocol
+from lib import protocol
 import time
 
 #data classes for each type of packet

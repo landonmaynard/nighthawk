@@ -1,6 +1,6 @@
 #pragma once
 #include <stdint.h>
-#include "globals.h"
+#include "protocol.h"
 #include <Arduino.h>
 
 class Link;

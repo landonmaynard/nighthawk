@@ -1,8 +1,8 @@
 #include "link.h"
+#include <Arduino.h>
 
 void Link::initialize(uint32_t baud){
     Serial1.begin(baud);
-    Wire.begin();
     buffer.reserve(1024);
 
 }

@@ -1,46 +1,53 @@
+#include <protocol.h>
 #include <packet.h>
 #include <link.h>
-#include <sense.h>
+#include <sensors.h>
+
+//stuff i dont want to put in a library
+bool imuInitialized = false;
 
 Link link;
+Sensors sensors;
+IMU imu;
 Packet packet;
 HeartbeatPacket heartbeatPacket;
 GyroPacket gyroPacket;
-IMU imu;
-
 
 void setup(){
     link.initialize(14400);
-    if(!imu.initialize(0x6a)){
-        delay(1); //add debugging
-    }
+    sensors.initialize();
+    imuInitialized = imu.initialize(0x6a);
 }
 
 void loop(){
-    imu.read();
-    link.read();
+    link.read(); //updates byte buffer
     packet.newType = packet.parse(link);
-    switch (packet.newType){
+    //reads current buffer, if there is a valid packet, return only its type
+    switch (packet.newType){ //this does not check for CRC, implement CRC checks in the decode functions
         case heartbeatType:
+
             heartbeatPacket.decode(link);
             break;
 
         case noPacket:
             break;
 
-        default:
-            //not sure this can happen at all but add some debugging
-            break;
         }
 
-    if(heartbeatPacket.isDue()){
+    //SENSOR UPDATES//
+    if(imuInitialized){
+        imu.read();
+    }
+
+    //SEND BLOCKS//
+    if(heartbeatTelemetryEnabled && heartbeatPacket.isDue()){
         heartbeatPacket.update();
         link.send(heartbeatPacket.getData(), heartbeatLength);
     }
-    if(gyroPacket.isDue()){
+    
+    if(imuInitialized && gyroTelemetryEnabled && gyroPacket.isDue()){
         imu.convert();
-        gyroPacket.update(imu.imuData.timestamp, imu.imuData.gx, imu.imuData.gy, imu.imuData.gz);
+        gyroPacket.update(imu.data.timestamp, imu.data.gx, imu.data.gy, imu.data.gz);
         link.send(gyroPacket.getData(), gyroLength);
-        //git testing 
     }
 }

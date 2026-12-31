@@ -9,3 +9,20 @@ in the development cycle.
 
 More information about PlatformIO Unit Testing:
 - https://docs.platformio.org/en/latest/advanced/unit-testing/index.html
+
+BMP388 hardware smoke test (Teensy 4.1)
+--------------------------------------
+From echo/avionics, run with the Teensy connected over USB and the BMP388
+connected to its default Wire bus:
+
+    pio test -e dev -f test_bmp388_ai -v
+
+This uploads the standalone test instead of the dev firmware. With the sensor
+connected, look for the detected address (0x76 or 0x77), five readings in Pa
+and degrees C, and a Unity PASS. With the sensor disconnected, the test tries
+both addresses and reports a Unity FAIL instead of waiting for the sensor.
+A failed read or non-finite reading also fails the test.
+
+To compile without uploading or running on hardware:
+
+    pio test -e dev -f test_bmp388_ai --without-uploading --without-testing

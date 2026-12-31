@@ -1,4 +1,9 @@
-#include "sense.h"
+#include "sensors.h"
+#include <Arduino.h>
+
+void Sensors::initialize(){
+    Wire.begin();
+}
 
 bool IMU::initialize(uint8_t address){
     if(!sensor.begin(Wire, address)){
@@ -27,7 +32,7 @@ void IMU::read(){
     if(IMU::available()){
         sensor.getAccel(&accelData);
         sensor.getGyro(&gyroData);
-        imuData.timestamp = micros();
+        data.timestamp = micros();
     }
 }
 
@@ -38,15 +43,15 @@ bool IMU::available(){
 void IMU::convert(){
     float limited;
     limited = constrain(accelData.xData, -(accelRange*1000.0f), (accelRange*1000.0f));
-    imuData.ax = (int16_t)roundf(limited / (accelRange * 1000.0f) * 32767.0f);
+    data.ax = (int16_t)roundf(limited / (accelRange * 1000.0f) * 32767.0f);
     limited = constrain(accelData.yData, -(accelRange*1000.0f), (accelRange*1000.0f));
-    imuData.ay = (int16_t)roundf(limited / (accelRange * 1000.0f) * 32767.0f);
+    data.ay = (int16_t)roundf(limited / (accelRange * 1000.0f) * 32767.0f);
     limited = constrain(accelData.zData, -(accelRange*1000.0f), (accelRange*1000.0f));
-    imuData.az = (int16_t)roundf(limited / (accelRange * 1000.0f) * 32767.0f);
+    data.az = (int16_t)roundf(limited / (accelRange * 1000.0f) * 32767.0f);
     limited = constrain(gyroData.xData, -(gyroRange*1000.0f), (gyroRange*1000.0f));
-    imuData.gx = (int16_t)roundf(limited / (gyroRange * 1000.0f) * 32767.0f);
+    data.gx = (int16_t)roundf(limited / (gyroRange * 1000.0f) * 32767.0f);
     limited = constrain(gyroData.yData, -(gyroRange*1000.0f), (gyroRange*1000.0f));
-    imuData.gy = (int16_t)roundf(limited / (gyroRange * 1000.0f) * 32767.0f);
+    data.gy = (int16_t)roundf(limited / (gyroRange * 1000.0f) * 32767.0f);
     limited = constrain(gyroData.zData, -(gyroRange*1000.0f), (gyroRange*1000.0f));
-    imuData.gz = (int16_t)roundf(limited / (gyroRange * 1000.0f) * 32767.0f);
+    data.gz = (int16_t)roundf(limited / (gyroRange * 1000.0f) * 32767.0f);
 }

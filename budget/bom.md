@@ -1,26 +1,4 @@
 
-# Budget & Funding
-
-## Overview
-
-Nighthawk is an independent engineering project that I'm developing and funding myself. I've already invested my own time, money, and equipment into its design, simulations, and electronics development.
-
-As a high school student, covering the remaining costs on my own is difficult. I'm seeking support to continue the project.
-My goal is to have funding by **December 31, 2026**, so it will be possible to complete by **Spring 2027**
-
-## Funding Goal
-
-**Target: $800**
-
-| Funding Status | Amount |
-|---|---:|
-| Funding Goal | $800.00 |
-| Contributions Received | $800.00 |
-| Remaining Goal | $0.00 |
-| Progress | 100% |
-
-**FUNDED!**
-
 ## Cost Breakdown
 
 My current bill of materials includes the following estimated costs:
@@ -54,8 +32,6 @@ Prices and product selections can change, and I'll keep the spreadsheet updated 
 
 ## Sponsorship & Support
 
-With permission, I'd like to recognize sponsors in this repository, including the main README and this budget. Also, on individual cases I can put a logo on the final rocket. Contributions of any size are greatly appreciated.
-
 ### Sponsors
 
 - **$400 - Vern Knowles and Multitronix**
@@ -65,13 +41,20 @@ With permission, I'd like to recognize sponsors in this repository, including th
 - **Richard Grimmett** — Avionics sensors
 - **[b2 Rocketry Co.](https://b2rocketry.com)** — Recovery parachute
 
-## Additional Funding
-
 I'm striving to make the most out of every dollar donated, putting it towards materials and electronics, with no funding towards any work I do.
-
 I'll continue to update this and the main page as changes are made, and the current total.
 
 ---
 
-*Last updated: November 10 2026*
+*Last updated: December 24 2026*
 
+
+## Current list of things in the BOM that need finalizing (ordered by what i think's important)
+1. Motor
+2. Centering Rings
+3. Fin Stock
+2. Motor mount tube
+3. Motor retainer
+6. Parachute
+7. Shock Cord
+8. Delay Drill Tool, if necesary late in development.
