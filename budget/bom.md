@@ -6,13 +6,13 @@ Current totals from [bom.csv](bom.csv) (before shipping & tax):
 |---|---:|---:|
 | Structure | $109.36 | $0.00 |
 | Propulsion | $162.94 | $0.00 |
-| Recovery | $56.66 | $60.00 |
-| Hardware | $31.07 | $0.00 |
+| Recovery | $60.66 | $60.00 |
+| Hardware | $42.07 | $0.00 |
 | Consumables | $33.95 | $0.00 |
-| Electronics | $82.98 | $65.35 |
-| **Total** | **$476.96** | **$125.35** |
+| Electronics | $97.98 | $50.35 |
+| **Total** | **$506.96** | **$110.35** |
 
-That leaves **$323.04** of the **$800** funding goal for shipping, tax, the custom PCB, and shop consumables.
+That leaves **$293.04** of the **$800** funding goal for shipping, tax, the custom PCB, and shop consumables.
 
 ### Estimated Extras (Not Yet in `bom.csv`)
 
@@ -21,12 +21,12 @@ That leaves **$323.04** of the **$800** funding goal for shipping, tax, the cust
 | Epoxy filler | ~$12 |
 | Mixing cups, gloves, IPA, sandpaper, tape, CA glue | ~$30 |
 | Cellulose wadding + ground-test BP / e-matches | ~$20 |
-| Sled rods, fender washers, T-nuts, inserts | ~$20 |
+| Aft button T-nut, heat-set inserts, misc fasteners | ~$9 |
 | PCB | ~$25 |
 | Shipping & tax  | ~$90–$120 |
-| **Estimated Extras Total** | **~$197–$227** |
+| **Estimated Extras Total** | **~$186–$216** |
 
-**Realistic Total Out of Pocket:** **~$675–$705** (about **$95–$125** buffer under $800)
+**Realistic Total Out of Pocket:** **~$693–$723** (about **$77–$107** buffer under $800)
 
 ### Full Parts List
 
